@@ -1,3 +1,5 @@
+_editor_local/
+BCOS_Editor_*.html
 *.zip
 .DS_Store
 Thumbs.db

@@ -8,12 +8,15 @@ Site estático de apresentação da **BCOS TECH**, reunindo nossa essência, equ
 
 - `index.html` — Página inicial
 - `essencia.html` — Nossa essência e propósito
-- `contato.html` — Página de contato comercial
-- `assets/` — Estilos (`style.css`), scripts (`config.js`, `site.js`, `demo.js`, etc.) e imagens da marca e equipe
+- `contato.html` — Página de contato comercial (compra e suporte)
+- `assets/` — Estilos (`style.css`), scripts (`config.js`, `contato.js`, `site.js`, `demo.js`, etc.) e imagens da marca e equipe
 - `equipe/` — Perfis dos integrantes da equipe
 - `projetos/` — Projetos e conceitos do ecossistema BCOS
 - `tecnologias/` — Demonstrações interativas e stack tecnológica
+- `.htaccess` — Regras de segurança para Hostinger (bloqueia acesso HTTP a `.git`, `README.md`, `.zip` e scripts)
 
-## Desenvolvimento local
+## Fluxo de Deploy Automático
 
-Como o projeto é 100% estático (HTML, CSS e JavaScript puro), basta abrir a pasta em um servidor HTTP local (por exemplo, Live Server no VS Code ou `python -m http.server`) para manter todos os caminhos relativos funcionando corretamente.
+1. Edições de contatos, textos e rotas são feitas localmente pelo **BCOS Editor** (servido apenas em `127.0.0.1` pelo launcher local `_editor_local/Abrir-Editor-BCOS.cmd`, fora do controle de versão).
+2. Ao publicar pelo Editor, o servidor local atualiza `assets/config.js`, cria o commit e envia para a branch `main` deste repositório via SSH.
+3. O **Webhook do GitHub** aciona o **Hostinger Git**, atualizando automaticamente `https://bcostech.bcoscomercial.store`.

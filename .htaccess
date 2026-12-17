@@ -1,0 +1,19 @@
+# Proteção de arquivos internos ao usar Hostinger Git na raiz pública
+Options -Indexes
+DirectoryIndex index.html
+
+# Bloqueia acesso web a arquivos e pastas ocultas (.git, .gitignore, .htaccess)
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule ^_editor_local(/|$) - [F,L]
+</IfModule>
+
+# Bloqueia acesso web a arquivos de documentação, scripts locais e pacotes ZIP
+<FilesMatch "(?i)^(README\.md|.*\.(zip|cmd|ps1|mjs|sh|env))$">
+  Require all denied
+</FilesMatch>
